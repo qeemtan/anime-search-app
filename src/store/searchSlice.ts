@@ -1,3 +1,9 @@
+// Jikan API has rate limits (60 requests/minute, 1 request/second)
+// Our implementation respects this by:
+// 1. Debouncing input (reduces rapid successive calls)
+// 2. Aborting previous requests (avoids queueing)
+// 3. Error handling for 429 status codes
+
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
 // Simple Anime interface that matches what we need
